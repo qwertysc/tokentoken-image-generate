@@ -240,7 +240,8 @@ def validate_config(config: Mapping[str, Any], require_key: bool = True) -> Dict
     if require_key and not api_key:
         raise ConfigurationError(
             f"尚未配置 API Key。请访问 {KEY_URL} 申请密钥。参考文档 {KEY_GUIDE_URL}。"
-            "然后把完整密钥发到当前 Agent 对话框，由 Agent 自动配置并校验。"
+            "请在当前对话提供密钥，或在本机终端运行 configure 后回复“已配置”。"
+            "如有待处理的生图或改图请求，请等待配置完成，运行 doctor 检查通过后用 TokenToken 继续原请求。"
         )
     merged["api_key"] = api_key
     return merged
