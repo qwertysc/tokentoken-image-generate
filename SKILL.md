@@ -23,11 +23,13 @@ Only `configure` writes the shared `~/tokentoken-image-generate/config.json`. Re
 
 ## First use
 
-If `doctor`, `generate`, or `edit` reports a missing API key, keep the image request pending in the conversation. Ask the user to configure TokenToken and wait for their reply. Use local drawing or another provider only if the user explicitly chooses it. A different configuration error needs its own diagnosis.
+If `doctor`, `generate`, or `edit` reports a missing API key, keep the original request pending and wait for the user's reply. Give the following beginner-friendly prompt in the user's language, adapting the last sentence to their request:
 
-1. 打开 <https://1token-store.com/keys> 申请 API Key。
-2. 参考文档 <https://doc.1token-store.com/guide/token-token>
-3. 在当前对话提供密钥，或在本机终端通过 `configure` 的隐藏输入完成配置后回复“已配置”。告诉用户，配置好后会继续刚才的生图或改图请求。
+> 请按 [TokenToken 使用文档](https://doc.1token-store.com/guide/token-token) 中的「创建密钥」步骤申请 API Key。复制完整密钥，直接粘贴到当前对话框发给我。我会帮你配置好，接着完成刚才的图片请求。
+>
+> 可选：如果你想自己在电脑上输入密钥，也可以用 PowerShell 配置。
+
+On other platforms, name the local terminal instead of PowerShell. Give a command only if the user chooses manual setup. Use the installed script's absolute path with `configure` for hidden input, then ask them to reply “已配置”. Keep local drawing and other providers out of the missing-key prompt. Switch only at the user's request. Diagnose other configuration errors separately.
 
 When the user provides the key, do not quote, repeat, or display it. Run `configure --from-stdin` without a TTY and pass the key as one stdin line. Never put the key in shell commands, logs, commentary, or the final response. Do not place a newly supplied key in an environment variable. Accept the default Base URL and model unless the user requested otherwise. Do not pass `--data-dir` to `configure`.
 

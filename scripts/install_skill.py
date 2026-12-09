@@ -68,10 +68,10 @@ def print_configuration_guide(agent: str) -> None:
     label = AGENT_LABELS[agent]
     print("")
     print("如果尚未配置，下一步只需配置生图密钥：")
-    print("1. 打开 https://1token-store.com/keys 申请 API Key。")
-    print("2. 参考文档 https://doc.1token-store.com/guide/token-token")
-    print(f"3. 回到当前 {label} 对话框，把申请到的完整密钥直接发给 {label}。")
-    print(f"{label} 会自动写入配置文件并完成无费用校验，你不需要运行任何命令。")
+    print("1. 按 TokenToken 使用文档 https://doc.1token-store.com/guide/token-token 中的「创建密钥」步骤申请 API Key。")
+    print(f"2. 复制完整密钥，直接粘贴到当前 {label} 对话框发送。{label} 会帮你配置。")
+    terminal = "PowerShell" if os.name == "nt" else "终端"
+    print(f"如果你想自己输入密钥，也可以请 {label} 提供{terminal}配置命令。")
 
 
 def main() -> int:

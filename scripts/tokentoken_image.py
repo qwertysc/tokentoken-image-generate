@@ -29,8 +29,13 @@ from urllib.request import ProxyHandler, Request, build_opener, getproxies, prox
 
 
 SKILL_NAME = "tokentoken-image-generate"
-KEY_URL = "https://1token-store.com/keys"
 KEY_GUIDE_URL = "https://doc.1token-store.com/guide/token-token"
+SETUP_TERMINAL = "PowerShell" if os.name == "nt" else "终端"
+KEY_SETUP_HELP = (
+    f"请按 TokenToken 使用文档 {KEY_GUIDE_URL} 中的「创建密钥」步骤申请 API Key。"
+    "复制完整密钥，直接粘贴到当前对话框发送，Agent 会帮你配置。"
+    f"如果你想自己输入，也可以请 Agent 给你{SETUP_TERMINAL}配置命令。"
+)
 RECOMMENDED_MODELS = (
     "gpt-image-2.6",
     "gpt-image-2.6-flare",
@@ -239,8 +244,7 @@ def validate_config(config: Mapping[str, Any], require_key: bool = True) -> Dict
     api_key = environment_key or str(merged.get("api_key", "")).strip()
     if require_key and not api_key:
         raise ConfigurationError(
-            f"尚未配置 API Key。请访问 {KEY_URL} 申请密钥。参考文档 {KEY_GUIDE_URL}。"
-            "请在当前对话提供密钥，或在本机终端运行 configure 后回复“已配置”。"
+            f"尚未配置 API Key。{KEY_SETUP_HELP}"
             "如有待处理的生图或改图请求，请等待配置完成，运行 doctor 检查通过后用 TokenToken 继续原请求。"
         )
     merged["api_key"] = api_key
@@ -813,7 +817,7 @@ def doctor(config_root: Path, data_root: Path, show_mainland_help: bool) -> Dict
             if model_source == "config" and model != DEFAULT_MODEL else None
         ),
         "config_error": config_error,
-        "key_help": f"在 {KEY_URL} 申请密钥。参考文档 {KEY_GUIDE_URL}" if not configured else None,
+        "key_help": KEY_SETUP_HELP if not configured else None,
     }
     if show_mainland_help:
         result["mainland_china_help"] = [

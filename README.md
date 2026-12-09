@@ -18,9 +18,10 @@ Agent 会选择自己的技能目录并检查运行环境。已配置过的密�
 
 首次配置只需：
 
-1. 打开 <https://1token-store.com/keys> 申请 API Key。
-2. 参考文档 <https://doc.1token-store.com/guide/token-token>
-3. 在当前对话提供密钥，或在本机终端运行技能脚本的 `configure` 命令，按提示输入密钥，再回到对话回复“已配置”。
+1. 按 [TokenToken 使用文档](https://doc.1token-store.com/guide/token-token) 中的「创建密钥」步骤申请 API Key。
+2. 复制完整密钥，直接粘贴到当前对话框发送。Agent 会帮你完成配置。
+
+如果你想自己输入密钥，也可以请 Agent 给你 PowerShell 配置命令（macOS 或 Linux 使用终端）。按提示输入密钥后，回到对话回复“已配置”即可。
 
 如果你已经提出生图或改图要求，Agent 会保留原请求，等你完成配置。检查通过后，它会直接用 TokenToken 完成那次请求，无需重发提示词或参考图。只有你明确选择其他工具时，Agent 才会切换。
 
